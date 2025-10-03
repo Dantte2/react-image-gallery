@@ -1,40 +1,34 @@
-import React from "react"
+import React, { useState } from "react"
 
-export default function Main() {
 
-    const [ingredients, setIngredients] = React.useState([])
+const Main = () => {
+    const items = [
+        "https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+        "https://www.autonhoitokauppa.fi/images/products/cg-ampari-clear-2_orig.jpg",
+        "https://cdn.britannica.com/18/137318-050-29F7072E/rooster-Rhode-Island-Red-roosters-chicken-domestication.jpg"
+    ];
 
-    const ingredientsListItems = ingredients.map(ingredient => (
-        <li key={ingredient}>{ingredient}</li>
-    ))
+    const [currentIndex, setCurrentIndex] = useState(0);
 
-    function addIngredient(formData) {
-        const newIngredient = formData.get("ingredient")
-        setIngredients(prevIngredients => [...prevIngredients, newIngredient])
-    }
+    const goToNext = () => {
+        setCurrentIndex ((prevIndex) =>
+            prevIndex === items.length - 1 ? 0 : prevIndex + 1
+        );
+    };
 
-    return (
-        <main>
-            <form action={addIngredient} className="add-ingredient-form">
-                <input
-                    type="text"
-                    placeholder="e.g. oregano"
-                    aria-label="Add ingredient"
-                    name="ingredient"
-                />
-                <button>Add ingredient</button>
-            </form>
-            {ingredients.length > 0 && <section>
-                <h2>Ingredients on hand:</h2>
-                <ul className="ingredients-list" aria-live="polite">{ingredientsListItems}</ul>
-                {ingredients.length > 3 && <div className="get-recipe-container">
-                    <div>
-                        <h3>Ready for a recipe?</h3>
-                        <p>Generate a recipe from your list of ingredients.</p>
-                    </div>
-                    <button>Get a recipe</button>
-                </div>}
-            </section>}
-        </main>
+    const goToPrev = () => {
+        setCurrentIndex((prevIndex) =>
+            prevIndex === 0 ? items.length - 1 : prevIndex -1
+        );
+    };
+
+    return(
+        <div className="carousel-container">
+            <button onClick={goToPrev}>⬅️</button>
+            <img src={items[currentIndex]} alt={`Slide ${currentIndex + 1}`} />
+            <button onClick={goToNext}>➡️</button>
+        </div>
     )
 }
+
+export default Main;
